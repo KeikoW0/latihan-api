@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
       ),
 
       // Jalankan route awal sesuai login state
-      initialRoute: AppRoutes.food,
+      initialRoute: AppRoutes.login,
       getPages: AppPages.pages,
     );
   }

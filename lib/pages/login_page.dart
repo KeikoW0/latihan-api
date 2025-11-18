@@ -87,6 +87,22 @@ class LoginPage extends StatelessWidget {
               ),
             ),
 
+            const SizedBox(height: 2),
+
+            Center(
+              child: Obx(
+                () => controller.isLoading.value
+                    ? const CircularProgressIndicator()
+                    : CustomButton(
+                        text: "Sign In with Google",
+                        textColor: Colors.green,
+                        onPressed: () {
+                          controller.signInWithGoogle();
+                        },
+                      ),
+              ),
+            ),
+
             const SizedBox(height: 15),
 
             // Tombol Register
@@ -102,20 +118,6 @@ class LoginPage extends StatelessWidget {
                     ),
                   );
                 },
-              ),
-            ),
-
-            Center(
-              child: Obx(
-                () => controller.isLoading.value
-                    ? const CircularProgressIndicator()
-                    : CustomButton(
-                        text: "Sign In with Google",
-                        textColor: Colors.green,
-                        onPressed: () {
-                          controller.signInWithGoogle();
-                        },
-                      ),
               ),
             ),
           ],
